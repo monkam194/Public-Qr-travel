@@ -1,0 +1,188 @@
+@import url('https://fonts.googleapis.com/css?family=Poppins:400,500,600,700&display=swap');
+*{
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+p{
+  font-size: 10px;
+  margin: 5px;
+}
+html,body{
+  display: grid;
+  height: 100%;
+  width: 100%;
+  place-items: center;
+  background: #f5f6fa
+}
+::selection{
+  background: #f5f6fa;
+  color: #fff;
+}
+
+img.mylogo{
+  width: 170px;
+  margin-top: 10px;
+}
+header .logo a{
+  font-size: 30px;
+  color: blue;
+  text-decoration: none;
+  
+}
+header .logo a span {
+  color: black;
+}
+.title-box-2 {
+    margin-bottom: 3rem;
+}
+
+.title-left {
+    font-size: 2rem;
+    position: relative;
+}
+
+.title-left:before {
+    content: '';
+    position: absolute;
+    height: 3px;
+    background-color: #0078ff;
+    width: 100px;
+    bottom: -12px;
+}
+.recap{
+    padding: 10px;
+    border: 1px solid#cacaca;
+} 
+.recap h1{
+    margin-bottom: 15px;
+    font-size: 17px;
+    
+} 
+.recap .recap-heure{
+    margin-bottom: 5px;
+} 
+.recap .recap-heure h1{
+    padding-bottom: 5px;
+    border-bottom: 1px solid#cacaca;
+} 
+.recap .recap-heure .date{
+    display: grid;
+    grid-template-columns: 1fr;
+    border-bottom: 2px solid #fff;
+    margin-bottom: 5px;
+} 
+.recap .recap-heure .info-voyage{
+    padding: 8px;
+    background-color: #ccc;
+} 
+.recap-heure .date .date-column{
+    color: #626262;
+    margin-bottom: 5px;
+    
+}
+.recap .prix{
+    display: flex;
+    justify-content: space-between;
+    width: 330px;
+}
+.recap .prix i{
+    color: yellow;
+}
+.recap .prix h2{
+  color: green;
+}
+.recap .equipements .equipement{
+  margin-bottom: 8px;
+}
+.recap .equipements .equipement h2{
+  color: #4b6a85;
+}
+.user-trajet{
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.user-trajet .trajet-ville .ville-quartier_1{
+  display: grid;
+  grid-template-columns: 1fr;
+}
+.user-trajet .trajet-ville .ville-quartier_1 h3{
+  color: green;
+}
+.user-trajet .trajet-ville .ville-quartier_2{
+  display: grid;
+  grid-template-columns: 1fr;
+}
+.user-trajet .trajet-ville .ville-quartier_2 h3{
+  color: orange;
+}
+.user-trajet .trajet-ville h2{
+  font-weight: 800;
+  font-size: 12px;
+}
+.user-trajet .timelaps h2{
+  font-weight: 800;
+}
+.user-trajet img{
+  width: 25px;
+  height: 40px;
+  
+}
+.ul-resect,
+.socials ul,
+.list-ico,
+.blog-wrapper .post-meta ul,
+.box-comments .list-comments,
+.widget-sidebar .list-sidebar,
+.widget-tags ul {
+  list-style: none;
+  padding-left: 0;
+  margin-top: 30px;
+}
+.post-box,
+.form-comments,
+.box-comments,
+.widget-sidebar {
+  padding: 2rem;
+  background-color: #fff;
+  margin: 20px;
+}
+.box-comments .list-comments li {
+    padding-bottom: 40px;
+  }
+  
+  .box-comments .list-comments .comment-avatar {
+    display: table-cell;
+    vertical-align: top;
+  }
+  
+  .box-comments .list-comments .comment-avatar img {
+    width: 80px;
+    height: 80px;
+  }
+  
+  .box-comments .list-comments .comment-author {
+    font-size: 1.3rem;
+  }
+  
+  .box-comments .list-comments .comment-details {
+    display: table-cell;
+    vertical-align: top;
+    padding-left: 25px;
+  }
+  
+  .box-comments .list-comments a {
+    color: #0078ff;
+  }
+  
+  .box-comments .list-comments span {
+    color: #1e1e1e;
+    font-style: italic;
+  }
+  
+  .box-comments .comment-children {
+    margin-left: 40px;
+  }

@@ -1,0 +1,105 @@
+@import url('https://fonts.googleapis.com/css2?family=Raleway:wght@100;200;400;500&display=swap');
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Raleway', sans-serif;
+}
+a{
+    text-decoration: 0;
+}
+html{
+    font-size: 62.2%;
+    scroll-behavior: smooth;
+    scroll-padding-top: 9px;
+}
+::-webkit-scrollbar{
+    width: 8px;
+}
+::-webkit-scrollbar-thumb{
+    background-color: #ccc;
+}
+
+body{
+    background-color: #f5f6fa;
+    
+}
+header{
+    background-color:#f5f6fa;
+    position: sticky;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 100px;
+    padding: 0 5%;
+    
+}
+header .logo a{
+    font-size: 25px;
+    color: #29d9d5;
+    
+}
+img.mylogo{
+    width: 100px;
+    margin-top: 8px;
+}
+header .logo a span {
+    color: black;
+}
+.full-container{
+    display: grid;
+    grid-template-columns: 1fr;
+}
+.care{
+    text-align: center;
+    padding: 7px;
+    background: red;
+    font-size: 12px;
+    font-weight: 800;
+}
+.instruction{
+    padding: 20px 0px;
+    text-align: center;
+}
+.passagers{
+    justify-content: center;
+    display: flex;
+    align-items: center;
+    
+}
+.passagers img{
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+}
+.passagers h2{
+    margin-left: 10px;
+}
+.QR-code{
+    margin-top: 20px;
+    display: flex;
+    justify-content: center;
+}
+.QR-code img{
+    width: 200px;
+    height: 200px;
+}
+.download{
+    display: flex;
+    justify-content: center;
+    margin-top: 10px;
+}
+input.valider{
+    width: 200px;
+    height: 30px;
+    border-radius: 8px;
+    border: none;
+    background-color: #ccc;
+}
+input.valider:hover{
+    background-color: #9c9c9c;
+}

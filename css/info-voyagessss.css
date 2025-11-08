@@ -1,0 +1,399 @@
+@import url('https://fonts.googleapis.com/css2?family=Raleway:wght@100;200;400;500&display=swap');
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Raleway', sans-serif;
+}
+a{
+    text-decoration: 0;
+}
+html{
+    font-size: 62.2%;
+    scroll-behavior: smooth;
+    scroll-padding-top: 9px;
+}
+::-webkit-scrollbar{
+    width: 8px;
+}
+::-webkit-scrollbar-thumb{
+    background-color: #ccc;
+}
+
+body{
+    background-color: #f5f6fa;
+    
+}
+header{
+    background-color:#f5f6fa;
+    position: sticky;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 100px;
+    padding: 0 5%;
+    
+}
+header .logo a{
+    font-size: 25px;
+    color: #29d9d5;
+    
+}
+img.mylogo{
+    width: 100px;
+    margin-top: 8px;
+}
+header .logo a span {
+    color: black;
+}
+.full-container{
+    display: flex;
+    justify-content: space-between;
+    padding: 13px 20%;
+    
+}
+/* left side bar */
+.recap{
+    padding: 10px;
+    margin-top: 55px;
+    margin-left: 70px;
+    flex-basis: 35%;
+    position: sticky;
+    top: 100px;
+    align-self: flex-start;
+    border: 1px solid#cacaca;
+} 
+.recap h1{
+    margin-bottom: 15px;
+    font-size: 17px;
+    
+} 
+.recap .recap-heure{
+    margin-bottom: 5px;
+} 
+.recap .recap-heure h1{
+    padding-bottom: 5px;
+    border-bottom: 1px solid#cacaca;
+} 
+.recap .recap-heure .date{
+    display: grid;
+    grid-template-columns: 1fr;
+    border-bottom: 2px solid #fff;
+    margin-bottom: 5px;
+} 
+.recap .recap-heure .info-voyage{
+    padding: 8px;
+    background-color: #ccc;
+} 
+.recap-heure .date .date-column{
+    color: #626262;
+    margin-bottom: 5px;
+    
+}
+.recap .prix{
+    display: flex;
+    justify-content: space-between;
+}
+.recap .prix i{
+    color: yellow;
+}
+.recap .prix h2{
+    color: green;
+}
+.recap .equipements .equipement{
+    margin-bottom: 8px;
+}
+.recap .equipements .equipement h2{
+    color: #4b6a85;
+}
+.user-trajet{
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.user-trajet .trajet-ville .ville-quartier_1{
+    display: grid;
+    grid-template-columns: 1fr;
+}
+.user-trajet .trajet-ville .ville-quartier_1 h3{
+    color: green;
+}
+.user-trajet .trajet-ville .ville-quartier_2{
+    display: grid;
+    grid-template-columns: 1fr;
+}
+.user-trajet .trajet-ville .ville-quartier_2 h3{
+    color: orange;
+}
+.user-trajet .trajet-ville h2{
+    font-weight: 800;
+    font-size: 12px;
+}
+.user-trajet .timelaps h2{
+    font-weight: 800;
+}
+.user-trajet img{
+    width: 25px;
+    height: 40px;
+    
+}
+
+.title{
+    height: 72px;
+    padding-top: 20px;
+}
+.title h1{
+    text-align: center;
+    font-size: 35px;
+}
+/* section box */
+.container{
+    height: 100vh;
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr;
+}
+.container .button-field{
+    display: flex;
+    justify-content: center;
+    align-content: center;
+    width: 90%;
+    margin-left: 15px;
+}
+.container .button-field input{
+    margin-top: 10px;
+    width: 50%;
+    height: 50px;
+    border-radius: 15px;
+    color: #fff;
+    background-color: #0171d3;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+.container .button-field input:hover{
+    background-color: green;
+}
+.form{
+    max-width: 430px;
+    width: 100%;
+    padding: 30px;
+    border-radius: 6px;
+    background: #fff;
+    border: 1px solid#cacaca;
+    margin-left: 15px;
+}
+form{
+    margin-top: 30px;
+}
+.forgot-pass{
+    margin-top: 15px;
+}
+.form .field{
+    height: 50px;
+    width: 100%;
+    margin-top: 20px;
+    border-radius: 6px;
+
+}
+.form .field_1{
+    height: 50px;
+    width: 100%;
+    margin-top: 10px;
+    border-radius: 6px;
+
+}
+.field_1 input{
+    outline: none;
+    padding: 0 15px;
+    border: 1px solid#cacaca;
+}
+.field_1 input:focus{
+    border-bottom: 2px green solid;
+}
+.field_1 input, .field_1 button{
+    height: 100%;
+    width: 100%;
+    font-size: 16px;
+    font-weight: 400;
+    border-radius: 6px;
+}
+.form .field_1 .error{
+    color: red;
+    font-size: 11px;
+    margin-top: 4px;
+
+}
+.form .field .error{
+    color: red;
+    font-size: 11px;
+    margin-top: 4px;
+
+}
+form input{
+    height: 100%;
+    width: 100%;
+}
+.field input, .field button{
+    height: 100%;
+    width: 100%;
+    border: none;
+    font-size: 16px;
+    font-weight: 400;
+    border-radius: 6px;
+}
+.field input{
+    outline: none;
+    padding: 0 15px;
+    border: 1px solid#cacaca;
+}
+.field input:focus{
+    border-bottom: 2px green solid;
+}
+
+.form-link{
+    text-align: center;
+    margin-top: 20px;
+}
+.form-link span, .form-link a{
+    font-size: 14px;
+    font-weight: 400;
+}
+.form .form-link a{
+    text-decoration: underline;
+    color: red;
+}
+.line{
+    position: relative;
+    height: 1px;
+    width: 100%;
+    margin: 36px 0;
+    background-color: #d4d4d4;
+}
+.line::before{
+    content: 'Pour handicapé';
+    position: absolute;
+    top: 50%;
+    right: 20%;
+    transform: translate(-50%, -50%);
+    background-color: #fff;
+    color: black;
+    font-size: 15px;
+    font-weight: 400;
+}
+.media-option a{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 95px 0 30px;
+    font-size: 15px;
+
+}
+a.phone{
+    color: #fff;
+    background-color: #4267b2;
+    transition: all 0.3s ease;
+}
+a.phone:hover{
+    background-color: #1f3153;
+}
+a.phone .phone-icon{
+    height: 28px;
+    width: 28px;
+    color: #0171d3;
+    font-size: 20px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #fff;
+    font-family: 'font AWesome 5 free';
+    font-weight: 600;
+    padding-right: 2px;
+} 
+.info-passager .recap{
+    display: none;
+} 
+@media (max-width:1389px){
+    .full-container{
+        display: flex;
+        justify-content: space-between;
+        padding: 13px 10%;
+        
+    }
+
+}
+@media (max-width:1044px){
+    .full-container{
+        justify-content: center;
+        padding: 13px 5%;
+        
+    }
+    .full-container .info-passager{
+        display: grid;
+        grid-template-columns: 1fr;
+        
+    }
+    .recap{
+        display: none;
+    }
+    .info-passager .recap{
+        display: block;
+        width: 100%;
+        margin-top: 55px;
+        margin-left: 10px;
+        flex-basis: 60%;
+        position: sticky;
+        top: -100%;
+        align-self: flex-start;
+        border: 1px solid#cacaca;
+    } 
+    .info-passager .recap h1{
+        margin-bottom: 15px;
+        font-size: 17px;
+        
+    } 
+    .info-passager .recap .recap-heure{
+        margin-bottom: 5px;
+    } 
+    .info-passager .recap .recap-heure h1{
+        padding-bottom: 5px;
+        border-bottom: 1px solid#cacaca;
+    } 
+    .info-passager .recap .recap-heure .date{
+        display: grid;
+        grid-template-columns: 1fr;
+        border-bottom: 2px solid #fff;
+        margin-bottom: 5px;
+    } 
+    .info-passager .recap .recap-heure .info-voyage{
+        padding: 8px;
+        background-color: #ccc;
+    } 
+    .info-passager .recap .recap-heure .date .date-column{
+        color: #626262;;
+        margin-bottom: 5px;
+        
+    }
+    .info-passager .recap .prix{
+        display: flex;
+        justify-content: space-between;
+    }
+    .info-passager .recap .prix h2{
+        color: green;
+    }
+    .info-passager .recap .equipements .equipement{
+        margin-bottom: 8px;
+    }
+    .info-passager .recap .equipements .equipement h2{
+        color: #4b6a85;
+    }  
+    .title h1{
+        font-size: 25px;
+    }
+
+}

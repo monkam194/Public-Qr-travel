@@ -1,0 +1,243 @@
+/* ===========================================================
+   QR-TRAVEL — Schéma complet (MySQL 5.7+/8.0) – utf8mb4
+   Dernière MAJ : ajout de sieges.trajet (FK -> trajets.id)
+   =========================================================== */
+
+SET NAMES utf8mb4;
+SET FOREIGN_KEY_CHECKS = 0;
+
+/* ---------- (re)Création de la base ---------- */
+DROP DATABASE IF EXISTS `qr-travel`;
+CREATE DATABASE `qr-travel`
+  CHARACTER SET utf8mb4
+  COLLATE utf8mb4_general_ci;
+USE `qr-travel`;
+
+/* ---------- Drop tables si existent (ordre contraintes) ---------- */
+DROP TABLE IF EXISTS `reservations`;
+DROP TABLE IF EXISTS `tickets`;
+DROP TABLE IF EXISTS `sieges`;
+DROP TABLE IF EXISTS `passagers`;
+DROP TABLE IF EXISTS `reservation_infos`;
+DROP TABLE IF EXISTS `car_options`;
+DROP TABLE IF EXISTS `trajets`;
+DROP TABLE IF EXISTS `equipements`;
+DROP TABLE IF EXISTS `classe_categories`;
+DROP TABLE IF EXISTS `clients`;
+
+/* ===========================================================
+   Tables de référence
+   =========================================================== */
+
+/* -- Clients ------------------------------------------------ */
+CREATE TABLE `clients` (
+  `id`              INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `nom`             VARCHAR(150) NOT NULL,
+  `email`           VARCHAR(255) NOT NULL,
+  `password`        VARCHAR(255) NOT NULL,
+  `numero_client`   VARCHAR(50) DEFAULT NULL,
+  `type_client`     VARCHAR(50) DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `uniq_clients_email` (`email`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+/* -- Catégories de classe ---------------------------------- */
+/* On force les IDs pour correspondre à l’UI (1=Toutes, 2=Classic, 3=VIP) */
+CREATE TABLE `classe_categories` (
+  `id`          INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `nom`         VARCHAR(100) NOT NULL,
+  `description` TEXT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+/* -- Equipements ------------------------------------------- */
+CREATE TABLE `equipements` (
+  `id`    INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `nom`   VARCHAR(150) NOT NULL,
+  `logo`  VARCHAR(255) DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+/* ===========================================================
+   Données minimales (facultatif mais utile pour démarrer)
+   =========================================================== */
+INSERT INTO `classe_categories` (`id`, `nom`, `description`) VALUES
+  (1, 'Toutes',  'Agrégateur (onglet 1)'),
+  (2, 'Classic', 'Classe standard'),
+  (3, 'VIP',     'Classe premium')
+ON DUPLICATE KEY UPDATE `nom`=VALUES(`nom`);
+
+INSERT INTO `equipements` (`nom`,`logo`) VALUES
+  ('Climatisation','clim.png'),
+  ('Wi-Fi','wifi.png'),
+  ('Prise 220V','prise.png');
+
+/* ===========================================================
+   Métier
+   =========================================================== */
+
+/* -- Trajets ----------------------------------------------- */
+CREATE TABLE `trajets` (
+  `id`               INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `depart`           VARCHAR(255) NOT NULL,
+  `destination`      VARCHAR(255) NOT NULL,
+  `quartier_depart`  VARCHAR(255) DEFAULT NULL,
+  `quartier_arrive`  VARCHAR(255) DEFAULT NULL,
+  `date`             DATE DEFAULT NULL,
+  `heure_depart`     TIME DEFAULT NULL,
+  `minute_depart`    TINYINT DEFAULT NULL,   -- legacy (optionnel)
+  `heure_arrive`     TIME DEFAULT NULL,
+  `minute_arrive`    TINYINT DEFAULT NULL,   -- legacy (optionnel)
+  `nbre_jour`        TINYINT NOT NULL DEFAULT 0,
+  `prix`             DECIMAL(10,2) NOT NULL DEFAULT 0.00,
+  `vehicule`         VARCHAR(150) DEFAULT NULL,
+  `classe_id`        INT UNSIGNED DEFAULT NULL,  -- FK -> classe_categories.id
+  `place_dispo`      INT NOT NULL DEFAULT 0,
+  `created_at`       TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  KEY `idx_trajets_recherche` (`depart`,`destination`,`date`),
+  KEY `idx_trajets_classe` (`classe_id`),
+  CONSTRAINT `fk_trajets_classe`
+    FOREIGN KEY (`classe_id`) REFERENCES `classe_categories`(`id`)
+    ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+/* -- Options véhicule (car_options) ------------------------ */
+/* NB: `vehicule` est un texte ; on ne peut pas faire de FK dessus */
+CREATE TABLE `car_options` (
+  `id`         INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `vehicule`   VARCHAR(150) NOT NULL,
+  `equipement` INT UNSIGNED DEFAULT NULL,    -- FK -> equipements.id
+  `description` TEXT NULL,
+  PRIMARY KEY (`id`),
+  KEY `idx_car_options_vehicule` (`vehicule`),
+  KEY `idx_car_options_equipement` (`equipement`),
+  CONSTRAINT `fk_caroptions_equipement`
+    FOREIGN KEY (`equipement`) REFERENCES `equipements`(`id`)
+    ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+/* -- Infos de réservation (panier/tête) -------------------- */
+CREATE TABLE `reservation_infos` (
+  `id`         INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `email`      VARCHAR(255) NOT NULL,
+  `prix`       DECIMAL(10,2) NOT NULL,
+  `created_at` TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+/* -- Passagers --------------------------------------------- */
+CREATE TABLE `passagers` (
+  `id`            INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `nom`           VARCHAR(150) NOT NULL,
+  `prenom`        VARCHAR(150) NOT NULL,
+  `client`        INT UNSIGNED NOT NULL,       -- FK -> clients.id
+  `trajet`        INT UNSIGNED DEFAULT NULL,    -- FK -> trajets.id
+  `numero_piece`  VARCHAR(100) DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  KEY `idx_passagers_client` (`client`),
+  KEY `idx_passagers_trajet` (`trajet`),
+  CONSTRAINT `fk_passagers_client`
+    FOREIGN KEY (`client`) REFERENCES `clients`(`id`)
+    ON DELETE CASCADE,
+  CONSTRAINT `fk_passagers_trajet`
+    FOREIGN KEY (`trajet`) REFERENCES `trajets`(`id`)
+    ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+/* -- Sièges ------------------------------------------------ */
+/* >>> MODIF IMPORTANTE : ajout de `trajet` pour tes requêtes WHERE trajet=? */
+CREATE TABLE `sieges` (
+  `id`           INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `numero_siege` VARCHAR(50) NOT NULL,
+  `prix_siege`   DECIMAL(10,2) DEFAULT 0.00,
+  `passager`     INT UNSIGNED DEFAULT NULL,    -- FK -> passagers.id
+  `trajet`       INT UNSIGNED DEFAULT NULL,    -- FK -> trajets.id (NOUVEAU)
+  PRIMARY KEY (`id`),
+  KEY `idx_sieges_passager` (`passager`),
+  KEY `idx_sieges_trajet` (`trajet`),
+  CONSTRAINT `fk_sieges_passager`
+    FOREIGN KEY (`passager`) REFERENCES `passagers`(`id`)
+    ON DELETE SET NULL,
+  CONSTRAINT `fk_sieges_trajet`
+    FOREIGN KEY (`trajet`) REFERENCES `trajets`(`id`)
+    ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+/* -- Tickets ----------------------------------------------- */
+CREATE TABLE `tickets` (
+  `id`         INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `image`      VARCHAR(255) DEFAULT NULL,      -- chemin PNG/QR
+  `client`     INT UNSIGNED DEFAULT NULL,      -- FK -> clients.id
+  `trajet`     INT UNSIGNED DEFAULT NULL,      -- FK -> trajets.id
+  `qr_code`    VARCHAR(255) DEFAULT NULL,
+  `created_at` TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  KEY `idx_tickets_client` (`client`),
+  KEY `idx_tickets_trajet` (`trajet`),
+  CONSTRAINT `fk_tickets_client`
+    FOREIGN KEY (`client`) REFERENCES `clients`(`id`)
+    ON DELETE SET NULL,
+  CONSTRAINT `fk_tickets_trajet`
+    FOREIGN KEY (`trajet`) REFERENCES `trajets`(`id`)
+    ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+/* -- Reservations (liens) ---------------------------------- */
+CREATE TABLE `reservations` (
+  `id`               INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `client`           INT UNSIGNED NOT NULL,      -- FK -> clients.id
+  `trajet`           INT UNSIGNED DEFAULT NULL,  -- FK -> trajets.id
+  `passager`         INT UNSIGNED DEFAULT NULL,  -- FK -> passagers.id
+  `reservation_info` INT UNSIGNED DEFAULT NULL,  -- FK -> reservation_infos.id
+  `created_at`       TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  KEY `idx_res_client` (`client`),
+  KEY `idx_res_trajet` (`trajet`),
+  KEY `idx_res_passager` (`passager`),
+  KEY `idx_res_info` (`reservation_info`),
+  CONSTRAINT `fk_reservations_client`
+    FOREIGN KEY (`client`) REFERENCES `clients`(`id`)
+    ON DELETE CASCADE,
+  CONSTRAINT `fk_reservations_trajet`
+    FOREIGN KEY (`trajet`) REFERENCES `trajets`(`id`)
+    ON DELETE SET NULL,
+  CONSTRAINT `fk_reservations_passager`
+    FOREIGN KEY (`passager`) REFERENCES `passagers`(`id`)
+    ON DELETE SET NULL,
+  CONSTRAINT `fk_reservations_info`
+    FOREIGN KEY (`reservation_info`) REFERENCES `reservation_infos`(`id`)
+    ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+SET FOREIGN_KEY_CHECKS = 1;
+
+/* ===========================================================
+   (Facultatif) Données de test pour valider le flux
+   =========================================================== */
+
+/* Client test */
+INSERT INTO `clients` (`nom`,`email`,`password`,`numero_client`,`type_client`)
+VALUES ('Client Test','client@test.local','$2y$10$hashBcryptIci','000000001','user');
+
+/* 2 trajets de test (pense à ajuster la date futur) */
+INSERT INTO `trajets`
+(`depart`,`destination`,`quartier_depart`,`quartier_arrive`,`date`,
+ `heure_depart`,`minute_depart`,`heure_arrive`,`minute_arrive`,
+ `nbre_jour`,`prix`,`vehicule`,`classe_id`,`place_dispo`)
+VALUES
+('Douala','Yaounde','Akwa','Mvan','2025-11-05','08:00:00',0,'12:30:00',0,0,5000,'Toyota Coaster',2,30),
+('Douala','Yaounde','Akwa','Mvan','2025-11-05','09:00:00',0,'13:15:00',0,0,7000,'Mercedes Sprinter',3,20);
+
+/* Options véhicule (exemples) */
+INSERT INTO `car_options` (`vehicule`,`equipement`,`description`) VALUES
+('Toyota Coaster', 1, 'Climatisation avant/arrière'),
+('Toyota Coaster', 2, 'Wi-Fi à bord'),
+('Mercedes Sprinter', 1, 'Climatisation');
+
+/* (Exemple) Passager + siège lié AU TRAJET (nouvelle colonne) */
+INSERT INTO `passagers` (`nom`,`prenom`,`client`,`trajet`,`numero_piece`)
+VALUES ('MONKAM','Jose', 1, 1, 'ID123456');
+
+INSERT INTO `sieges` (`numero_siege`,`prix_siege`,`passager`,`trajet`)
+VALUES ('A1', 0.00, 1, 1);

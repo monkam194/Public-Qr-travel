@@ -1,0 +1,77 @@
+@import url('https://fonts.googleapis.com/css2?family=Raleway:wght@100;200;400;500&display=swap');
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Raleway', sans-serif;
+}
+a{
+    text-decoration: 0;
+}
+html{
+    font-size: 62.2%;
+    scroll-behavior: smooth;
+    scroll-padding-top: 9px;
+}
+::-webkit-scrollbar{
+    width: 8px;
+}
+::-webkit-scrollbar-thumb{
+    background-color: #ccc;
+}
+
+body{
+    background-color: #f5f6fa;
+    
+}
+header{
+    background-color:#f5f6fa;
+    position: sticky;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 100px;
+    padding: 0 5%;
+    
+}
+header .logo a{
+    font-size: 25px;
+    color: #29d9d5;
+    
+}
+header .logo a span {
+    color: black;
+}
+.full-container{
+    display: flex;
+    justify-content: space-between;
+    padding: 13px 20%;
+}
+h1{
+    color: #463D3D;
+    font-size: 25px;
+}
+p{
+    color: #463D3D;
+    font-size: 16px;
+    margin-top: 45px;
+}
+footer{
+    position: absolute;
+    bottom: 0%;
+    width: 100%;
+    background-color: #111;
+    padding: 10px 0;
+    font-size: 12px;
+    text-align: center;
+}
+footer p{
+    color: #fff;
+}
+footer p span{
+    color: #29d9d5;
+}
